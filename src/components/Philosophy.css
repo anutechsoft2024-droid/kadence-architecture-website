@@ -1,0 +1,170 @@
+.philosophy {
+  background-color: var(--color-charcoal-deep);
+  color: var(--color-white);
+  position: relative;
+  overflow: hidden;
+}
+
+.philosophy__stage {
+  padding-block: var(--section-py);
+}
+
+.philosophy__header {
+  max-width: 1120px;
+  margin-bottom: clamp(2.75rem, 5vw, 4.75rem);
+}
+
+.philosophy__heading {
+  font-size: clamp(2.25rem, 5.1vw, 4.65rem);
+  color: var(--color-white);
+  margin-top: 1.35rem;
+  will-change: transform;
+}
+
+.philosophy__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.philosophy__text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  will-change: transform;
+}
+
+.philosophy__lead {
+  font-size: clamp(1.125rem, 1.65vw, 1.35rem);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--color-white);
+}
+
+.philosophy__body {
+  font-size: 1rem;
+  line-height: 1.78;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.philosophy__principles {
+  margin-top: 1rem;
+  border-top: 1px solid var(--border-dark);
+  padding-top: 1.75rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.philosophy__principle span {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.56);
+  margin-bottom: 0.5rem;
+}
+
+.philosophy__principle p {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.philosophy__media {
+  position: relative;
+  padding-bottom: clamp(3.5rem, 6vw, 6rem);
+}
+
+.philosophy__primary-frame {
+  width: 84%;
+  margin-left: auto;
+  aspect-ratio: 4 / 3;
+}
+
+.philosophy__secondary-frame {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 40%;
+  aspect-ratio: 4 / 5;
+  border: 6px solid var(--color-charcoal-deep);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  will-change: transform, clip-path;
+}
+
+.philosophy__accent-frame {
+  position: absolute;
+  right: 0;
+  bottom: -1rem;
+  width: 24%;
+  aspect-ratio: 3 / 4;
+  border: 5px solid var(--color-charcoal-deep);
+  will-change: transform, clip-path;
+}
+
+.philosophy__monochrome-img {
+  filter: grayscale(100%) contrast(1.06);
+}
+
+@media (min-width: 1024px) {
+  .parallax-stage--active .philosophy__stage {
+    padding-top: calc(var(--nav-height) + 0.85rem);
+    padding-bottom: 1.75rem;
+    height: 100%;
+    display: flex;
+    align-items: center;
+  }
+
+  .parallax-stage--active .philosophy__header {
+    margin-bottom: clamp(1.25rem, 2.5vh, 2.25rem);
+  }
+
+  .parallax-stage--active .philosophy__heading {
+    font-size: clamp(1.95rem, 3.8vw, 3.65rem);
+    margin-top: 0.75rem;
+  }
+
+  .parallax-stage--active .philosophy__lead {
+    font-size: clamp(1rem, 1.4vw, 1.25rem);
+  }
+
+  .parallax-stage--active .philosophy__body {
+    font-size: clamp(0.88rem, 1vw, 0.96rem);
+    line-height: 1.62;
+  }
+
+  .parallax-stage--active .philosophy__media {
+    padding-bottom: clamp(2.25rem, 4vh, 3.5rem);
+  }
+
+  .parallax-stage--active .philosophy__primary-frame {
+    max-height: 41vh;
+  }
+}
+
+@media (max-width: 1023px) {
+  .philosophy__layout {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .philosophy__primary-frame {
+    width: 100%;
+  }
+
+  .philosophy__secondary-frame {
+    width: 44%;
+    border-width: 4px;
+  }
+
+  .philosophy__accent-frame {
+    display: none;
+  }
+}
+
+@media (max-width: 540px) {
+  .philosophy__principles {
+    grid-template-columns: 1fr;
+  }
+}

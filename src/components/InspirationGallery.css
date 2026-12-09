@@ -1,0 +1,406 @@
+.inspiration {
+  background-color: var(--color-white);
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.inspiration__container {
+  display: flex;
+  flex-direction: column;
+}
+
+.inspiration__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(1.5rem, 3.5vw, 3.5rem);
+  align-items: end;
+  margin-bottom: clamp(1.1rem, 2.2vh, 1.75rem);
+}
+
+.inspiration__heading {
+  font-size: clamp(1.85rem, 3.4vw, 3.1rem);
+  margin-top: 0.65rem;
+}
+
+.inspiration__disclaimer {
+  border-left: 2px solid var(--color-charcoal);
+  padding-left: 1.25rem;
+  max-width: 490px;
+  justify-self: end;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.inspiration__lead {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.inspiration__note {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--color-medium-grey);
+}
+
+.inspiration__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 1.15rem;
+  margin-bottom: clamp(1.35rem, 2.5vh, 2rem);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.inspiration__filter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding-inline: 1rem;
+  background: var(--color-surface-soft);
+  border: 1px solid var(--border-hairline);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  color: var(--color-charcoal);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.inspiration__filter-btn:hover {
+  border-color: var(--color-charcoal);
+  color: var(--text-primary);
+}
+
+.inspiration__filter-btn.is-active {
+  background-color: var(--color-charcoal);
+  border-color: var(--color-charcoal);
+  color: var(--color-white);
+}
+
+.mag-viewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+.mag-track {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(1.5rem, 2.8vw, 2.5rem);
+  width: max-content;
+  will-change: transform;
+}
+
+.mag-entry {
+  flex: 0 0 auto;
+  width: clamp(320px, 34vw, 460px);
+  will-change: transform;
+}
+
+.mag-entry--large-portrait,
+.mag-entry--portrait {
+  width: clamp(270px, 25vw, 340px);
+}
+
+.mag-entry--wide-landscape,
+.mag-entry--wide-feature {
+  width: clamp(360px, 42vw, 560px);
+}
+
+.mag-entry__trigger {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.mag-entry__top-rule {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border-hairline);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  color: var(--color-medium-grey);
+}
+
+.mag-entry__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: 36vh;
+}
+
+.mag-entry--large-portrait .mag-entry__media,
+.mag-entry--portrait .mag-entry__media {
+  aspect-ratio: 4 / 5;
+  max-height: 40vh;
+}
+
+.mag-entry__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.85s var(--ease-architectural);
+}
+
+.mag-entry__trigger:hover .mag-entry__media img {
+  transform: scale(1.04);
+}
+
+.mag-entry__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 20, 20, 0.04) 50%, rgba(20, 20, 20, 0.56) 100%);
+  opacity: 0.55;
+  transition: opacity 0.4s ease;
+}
+
+.mag-entry__trigger:hover .mag-entry__scrim {
+  opacity: 0.88;
+}
+
+.mag-entry__badge {
+  position: absolute;
+  left: 0.85rem;
+  bottom: 0.85rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  color: var(--color-white);
+  background-color: rgba(24, 24, 24, 0.78);
+  padding: 0.22rem 0.55rem;
+}
+
+.mag-entry__expand {
+  position: absolute;
+  right: 0.85rem;
+  top: 0.85rem;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  background-color: rgba(255, 255, 255, 0.94);
+  color: var(--color-charcoal-deep);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.35s ease, transform 0.35s var(--ease-architectural);
+}
+
+.mag-entry__trigger:hover .mag-entry__expand,
+.mag-entry__trigger:focus-visible .mag-entry__expand {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mag-entry__caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.mag-entry__title {
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.mag-entry__focus {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--color-charcoal);
+}
+
+.mag-entry__notes {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--color-medium-grey);
+}
+
+/* Modal Lightbox (shared across Projects & Inspiration) */
+.inspiration-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  background-color: rgba(18, 18, 18, 0.9);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 3vw, 2.5rem);
+}
+
+.inspiration-modal__panel {
+  position: relative;
+  width: 100%;
+  max-width: 1040px;
+  background-color: var(--color-charcoal-deep);
+  color: var(--color-white);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  overflow: hidden;
+  max-height: 90vh;
+}
+
+.inspiration-modal__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  background-color: rgba(24, 24, 24, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: var(--color-white);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.inspiration-modal__img-wrap {
+  background-color: var(--color-charcoal-dark);
+  min-height: 320px;
+}
+
+.inspiration-modal__img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.inspiration-modal__body {
+  padding: clamp(1.75rem, 3vw, 2.75rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  overflow-y: auto;
+}
+
+.inspiration-modal__eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.inspiration-modal__title {
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  color: var(--color-white);
+}
+
+.inspiration-modal__focus {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.inspiration-modal__spec {
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-dark);
+}
+
+.inspiration-modal__spec span {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.54);
+  margin-bottom: 0.4rem;
+}
+
+.inspiration-modal__spec p {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.inspiration-modal__footer {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-dark);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.inspiration-modal__note {
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.inspiration-modal__nav {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.inspiration-modal__nav-btn {
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: var(--color-white);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.inspiration-modal__nav-btn:hover {
+  background-color: var(--color-white);
+  color: var(--color-charcoal-deep);
+}
+
+@media (max-width: 1023px) {
+  .inspiration__header {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .inspiration__disclaimer {
+    justify-self: start;
+  }
+
+  .mag-viewport {
+    overflow: visible;
+  }
+
+  .mag-track {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 2rem;
+  }
+
+  .mag-entry,
+  .mag-entry--large-portrait,
+  .mag-entry--portrait,
+  .mag-entry--wide-landscape,
+  .mag-entry--wide-feature {
+    width: 100%;
+  }
+
+  .mag-entry__media,
+  .mag-entry--large-portrait .mag-entry__media,
+  .mag-entry--portrait .mag-entry__media {
+    aspect-ratio: 16 / 10;
+    max-height: none;
+  }
+
+  .inspiration-modal__panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .mag-track {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+}

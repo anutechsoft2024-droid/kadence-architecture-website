@@ -1,0 +1,135 @@
+/* Full-Screen 100vh Pinned 3D Parallax Stage (Desktop & Laptop >= 1024px) */
+@media (min-width: 1024px) {
+  .parallax-stage--active {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    perspective: 1600px;
+    transform-style: preserve-3d;
+    background-color: var(--color-charcoal-deep);
+  }
+
+  .parallax-stage--active .scene-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    will-change: transform, clip-path, opacity;
+  }
+
+  .parallax-stage--active .scene-slide.section-pad {
+    padding-top: calc(var(--nav-height) + clamp(1rem, 2.2vh, 2rem));
+    padding-bottom: clamp(1.25rem, 2.5vh, 2.5rem);
+    display: flex;
+    align-items: center;
+  }
+
+  .parallax-stage--active .container {
+    padding-right: clamp(3.5rem, 5.5vw, 5.5rem);
+  }
+
+  .parallax-stage--active .scene-slide--footer {
+    height: 100vh;
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: var(--nav-height);
+  }
+}
+
+/* Scene Progress Indicator Rail (Desktop) */
+.scene-rail {
+  position: fixed;
+  right: clamp(0.85rem, 1.8vw, 1.75rem);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.45rem;
+  pointer-events: auto;
+}
+
+.scene-rail__counter {
+  font-family: var(--font-subtitle);
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+  color: var(--color-medium-grey);
+  margin-bottom: 0.35rem;
+  writing-mode: vertical-rl;
+}
+
+.scene-rail--dark .scene-rail__counter {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.scene-rail__dot {
+  width: 16px;
+  height: 2px;
+  padding: 5px 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.scene-rail__dot span {
+  display: block;
+  width: 10px;
+  height: 1.5px;
+  background-color: rgba(133, 133, 133, 0.45);
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.scene-rail--dark .scene-rail__dot span {
+  background-color: rgba(255, 255, 255, 0.36);
+}
+
+.scene-rail__dot.is-active span {
+  width: 22px;
+  background-color: var(--color-charcoal-deep);
+}
+
+.scene-rail--dark .scene-rail__dot.is-active span {
+  background-color: var(--color-white);
+}
+
+@media (max-width: 1023px) {
+  .scene-rail {
+    display: none;
+  }
+
+  .scene-slide {
+    min-height: 100svh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parallax-stage--active {
+    height: auto;
+    overflow: visible;
+    perspective: none;
+  }
+
+  .parallax-stage--active .scene-slide {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+    inset: auto;
+    overflow: visible;
+  }
+
+  .scene-rail {
+    display: none;
+  }
+}
