@@ -19,10 +19,14 @@ export const SCENE_TARGETS = [
   { id: 'footer', label: '12 Studio', theme: 'charcoal' as const, settledAt: 37.4 },
 ] as const;
 
-const SERVICE_SUB_TARGETS: Record<string, number> = {
+const SUB_TARGETS: Record<string, number> = {
+  'projects-0': 7.45,
+  'projects-1': 9.15,
   'service-0': 11.45,
   'service-1': 14.1,
   'service-2': 16.4,
+  'inspiration-0': 18.85,
+  'inspiration-1': 20.55,
 };
 
 export function useArchitecturalScroll(revealStarted: boolean) {
@@ -157,6 +161,8 @@ export function useArchitecturalScroll(revealStarted: boolean) {
 
           let lastSceneIndex = -1;
           let lastApproachIdx = -1;
+          let lastProjectsSheet: 0 | 1 = 0;
+          let lastInspirationSheet: 0 | 1 = 0;
 
           const masterTl = gsap.timeline({
             defaults: { ease: 'none' },
@@ -192,10 +198,32 @@ export function useArchitecturalScroll(revealStarted: boolean) {
                   );
                 }
 
+                // Sync Projects spread (01-03 vs 04-06) across t=7.2..10.2
+                if (currentTime >= 7.0 && currentTime < 10.3) {
+                  const pSheet: 0 | 1 = currentTime >= 8.65 ? 1 : 0;
+                  if (pSheet !== lastProjectsSheet) {
+                    lastProjectsSheet = pSheet;
+                    window.dispatchEvent(
+                      new CustomEvent('kadence:projects-sheet', { detail: { index: pSheet } })
+                    );
+                  }
+                }
+
                 // Sync Services active pillar tab cleanly across t=10.5..17.6
                 if (currentTime >= 10.5 && currentTime < 17.6) {
                   const sIdx = currentTime < 12.9 ? 0 : currentTime < 15.3 ? 1 : 2;
                   setServiceTab(sIdx);
+                }
+
+                // Sync Inspiration spread (FOLIO 01-03 vs 04-06) across t=18.5..21.6
+                if (currentTime >= 18.4 && currentTime < 21.7) {
+                  const iSheet: 0 | 1 = currentTime >= 20.1 ? 1 : 0;
+                  if (iSheet !== lastInspirationSheet) {
+                    lastInspirationSheet = iSheet;
+                    window.dispatchEvent(
+                      new CustomEvent('kadence:inspiration-sheet', { detail: { index: iSheet } })
+                    );
+                  }
                 }
 
                 // Sync Approach active stage cleanly across t=22.0..26.5
@@ -310,28 +338,14 @@ export function useArchitecturalScroll(revealStarted: boolean) {
               3.6
             );
 
-          // --- 03 PHILOSOPHY -> 04 PROJECTS (6.0 -> 7.2), plateau 7.2 -> 10.0 ---
+          // --- 03 PHILOSOPHY -> 04 PROJECTS (6.0 -> 7.2), 3-column grid spread 01-03 -> 04-06 ---
           enterScene('#philosophy', '#projects', 6.0, 1.2);
-          const getProjectsTravel = () => {
-            const track = document.querySelector<HTMLElement>('.js-projects-track');
-            const vp = document.querySelector<HTMLElement>('.js-projects-viewport');
-            if (!track || !vp) return 0;
-            return Math.max(0, track.scrollWidth - vp.clientWidth + 32);
-          };
-
-          masterTl
-            .fromTo(
-              '.js-projects-track',
-              { x: 0 },
-              { x: () => -getProjectsTravel(), ease: 'power1.inOut', duration: 2.1 },
-              7.7
-            )
-            .fromTo(
-              '.js-project-frame',
-              { rotateY: 2.5, scale: 0.985 },
-              { rotateY: -2, scale: 1.015, stagger: 0.16, duration: 2.0 },
-              7.65
-            );
+          masterTl.fromTo(
+            '.js-project-frame',
+            { rotateY: 2.2, scale: 1.03 },
+            { rotateY: -1.5, scale: 1, stagger: 0.14, duration: 2.4 },
+            6.5
+          );
 
           // --- 04 PROJECTS -> 05 EXPERTISE / SERVICES (10.0 -> 11.2), 3 generous beats (11.2 -> 17.4) ---
           enterScene('#projects', '#services', 10.0, 1.2);
@@ -398,28 +412,14 @@ export function useArchitecturalScroll(revealStarted: boolean) {
               );
           }
 
-          // --- 05 EXPERTISE -> 06 INSPIRATION (17.4 -> 18.6), plateau 18.6 -> 21.4 ---
+          // --- 05 EXPERTISE -> 06 INSPIRATION (17.4 -> 18.6), 3-column folio 01-03 -> 04-06 ---
           enterScene('#services', '#inspiration', 17.4, 1.2);
-          const getInspirationTravel = () => {
-            const track = document.querySelector<HTMLElement>('.js-inspiration-track');
-            const vp = document.querySelector<HTMLElement>('.js-inspiration-viewport');
-            if (!track || !vp) return 0;
-            return Math.max(0, track.scrollWidth - vp.clientWidth + 32);
-          };
-
-          masterTl
-            .fromTo(
-              '.js-inspiration-track',
-              { x: 0 },
-              { x: () => -getInspirationTravel(), ease: 'power1.inOut', duration: 2.1 },
-              19.1
-            )
-            .fromTo(
-              '.js-gallery-frame',
-              { rotateY: -2.5, rotateX: 1.5 },
-              { rotateY: 2, rotateX: -1, stagger: 0.14, duration: 1.9 },
-              19.05
-            );
+          masterTl.fromTo(
+            '.js-gallery-frame',
+            { rotateY: -2.2, rotateX: 1.5, scale: 1.03 },
+            { rotateY: 1.5, rotateX: -0.8, scale: 1, stagger: 0.14, duration: 2.4 },
+            17.9
+          );
 
           // --- 06 INSPIRATION -> 07 DESIGN APPROACH (21.4 -> 22.6), plateau 22.6 -> 26.2 ---
           enterScene('#inspiration', '#approach', 21.4, 1.2);
@@ -482,10 +482,10 @@ export function useArchitecturalScroll(revealStarted: boolean) {
           // --- 11 CONTACT -> 12 FOOTER (36.1 -> 37.4) ---
           enterScene('#contact', '#footer', 36.1, 1.3);
           masterTl.fromTo(
-            '.js-footer-watermark',
-            { xPercent: 5 },
-            { xPercent: -10, duration: 1.3 },
-            36.1
+            '.js-footer-reveal',
+            { y: 24, z: 20 },
+            { y: 0, z: 0, duration: 1.2 },
+            36.2
           );
 
           const onFilterRefresh = () => ScrollTrigger.refresh();
@@ -562,7 +562,7 @@ export function useArchitecturalScroll(revealStarted: boolean) {
     const tl = masterTlRef.current;
 
     if (st && tl && window.innerWidth >= 1024) {
-      const subTime = SERVICE_SUB_TARGETS[id];
+      const subTime = SUB_TARGETS[id];
       const scene = SCENE_TARGETS.find((s) => s.id === id);
       const targetTime = typeof subTime === 'number' ? subTime : scene?.settledAt;
 
@@ -574,7 +574,13 @@ export function useArchitecturalScroll(revealStarted: boolean) {
       }
     }
 
-    const domId = id.startsWith('service-') ? 'services' : id;
+    const domId = id.startsWith('service-')
+      ? 'services'
+      : id.startsWith('projects-')
+        ? 'projects'
+        : id.startsWith('inspiration-')
+          ? 'inspiration'
+          : id;
     const target = document.getElementById(domId);
     if (!target) return;
     const offset = domId === 'home' ? 0 : 80;

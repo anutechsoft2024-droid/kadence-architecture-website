@@ -55,10 +55,21 @@ textarea {
 
 /* Container & Editorial Utilities */
 .container {
-  width: 100%;
-  max-width: var(--container-max);
+  width: min(
+    calc(100% - (var(--container-padding) * 2)),
+    var(--container-width)
+  );
   margin-inline: auto;
-  padding-inline: var(--gutter);
+}
+
+.section {
+  width: 100%;
+  position: relative;
+}
+
+section[id],
+footer[id] {
+  scroll-margin-top: calc(var(--nav-height) + 1rem);
 }
 
 .section-pad {

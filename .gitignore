@@ -1,8 +1,25 @@
-
+# Dependencies
 node_modules/
+
+# Build output
 dist/
+dist-ssr/
+
+# Environment & local configuration
+*.local
 .env
 .env.*
 !.env.example
+
+# OS & Editor files
 .DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs & build caches
 *.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.tsbuildinfo

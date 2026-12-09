@@ -76,9 +76,9 @@ export function App() {
         <Hero onNavigate={scrollToTarget} />
         <Introduction />
         <Philosophy />
-        <Projects />
+        <Projects onNavigate={scrollToTarget} />
         <Services onNavigate={scrollToTarget} />
-        <InspirationGallery />
+        <InspirationGallery onNavigate={scrollToTarget} />
         <Approach />
         <Founder />
         <FAQ />

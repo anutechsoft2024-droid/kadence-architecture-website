@@ -8,14 +8,48 @@ import {
 } from '../data/studioData';
 import './InspirationGallery.css';
 
-export function InspirationGallery() {
+interface InspirationGalleryProps {
+  onNavigate?: (href: string) => void;
+}
+
+export function InspirationGallery({ onNavigate }: InspirationGalleryProps) {
   const [activeFilter, setActiveFilter] = useState<InspirationFilter>('ALL');
+  const [activeSheet, setActiveSheet] = useState<0 | 1>(0);
+  const [isDesktopStage, setIsDesktopStage] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
+  );
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
-  const visibleItems: InspirationItem[] =
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const sync = () => setIsDesktopStage(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
+  useEffect(() => {
+    const onSheetChange = (e: Event) => {
+      const custom = e as CustomEvent<{ index: 0 | 1 }>;
+      if (custom.detail && (custom.detail.index === 0 || custom.detail.index === 1)) {
+        setActiveSheet(custom.detail.index);
+      }
+    };
+    window.addEventListener('kadence:inspiration-sheet', onSheetChange);
+    return () => window.removeEventListener('kadence:inspiration-sheet', onSheetChange);
+  }, []);
+
+  const filteredItems: InspirationItem[] =
     activeFilter === 'ALL'
       ? INSPIRATION_ITEMS
       : INSPIRATION_ITEMS.filter((item) => item.category === activeFilter);
+
+  const canPaginateDesktop =
+    isDesktopStage && activeFilter === 'ALL' && filteredItems.length > 3;
+
+  const visibleItems: InspirationItem[] = canPaginateDesktop
+    ? filteredItems.slice(activeSheet * 3, activeSheet * 3 + 3)
+    : filteredItems;
 
   const selectedItem =
     selectedIndex !== null && visibleItems[selectedIndex]
@@ -47,22 +81,29 @@ export function InspirationGallery() {
       window.dispatchEvent(new CustomEvent('kadence:gallery-filter'));
     });
     return () => window.cancelAnimationFrame(id);
-  }, [activeFilter]);
+  }, [activeFilter, activeSheet]);
+
+  const handleSheetSelect = (sheetIdx: 0 | 1) => {
+    setActiveSheet(sheetIdx);
+    onNavigate?.(`#inspiration-${sheetIdx}`);
+  };
 
   return (
     <section
       id="inspiration"
-      className="inspiration section-pad scene-3d scene-slide"
+      className="section inspiration section-pad scene-3d scene-slide"
       data-scene="5"
       data-header-theme="white"
       aria-labelledby="inspiration-heading"
     >
       <div className="container inspiration__container">
-        <div className="inspiration__header">
+        <div className="section-intro inspiration__header">
           <div>
             <p className="eyebrow">DESIGN INSPIRATION / EDITORIAL ARCHIVE</p>
             <h2 id="inspiration-heading" className="inspiration__heading font-display">
-              A VISION FOR BETTER SPACES.
+              A VISION FOR
+              <br />
+              BETTER SPACES.
             </h2>
           </div>
 
@@ -78,33 +119,67 @@ export function InspirationGallery() {
           </div>
         </div>
 
-        <div
-          className="inspiration__filters"
-          role="tablist"
-          aria-label="Design inspiration categories"
-        >
-          {INSPIRATION_FILTERS.map((filter) => (
-            <button
-              key={filter}
-              type="button"
-              role="tab"
-              aria-selected={activeFilter === filter}
-              className={`inspiration__filter-btn font-subtitle ${
-                activeFilter === filter ? 'is-active' : ''
-              }`}
-              onClick={() => setActiveFilter(filter)}
-            >
-              {filter}
-            </button>
-          ))}
+        <div className="inspiration__controls">
+          <div
+            className="inspiration__filters"
+            role="tablist"
+            aria-label="Design inspiration categories"
+          >
+            {INSPIRATION_FILTERS.map((filter) => (
+              <button
+                key={filter}
+                type="button"
+                role="tab"
+                aria-selected={activeFilter === filter}
+                className={`inspiration__filter-btn font-subtitle ${
+                  activeFilter === filter ? 'is-active' : ''
+                }`}
+                onClick={() => {
+                  setActiveFilter(filter);
+                  setActiveSheet(0);
+                }}
+              >
+                {filter}
+              </button>
+            ))}
+          </div>
+
+          {canPaginateDesktop && (
+            <div className="inspiration__sheet-nav" aria-label="Editorial folio spread selector">
+              <button
+                type="button"
+                className={`inspiration__sheet-btn font-subtitle ${
+                  activeSheet === 0 ? 'is-active' : ''
+                }`}
+                onClick={() => handleSheetSelect(0)}
+              >
+                FOLIO 01 — 03
+              </button>
+              <button
+                type="button"
+                className={`inspiration__sheet-btn font-subtitle ${
+                  activeSheet === 1 ? 'is-active' : ''
+                }`}
+                onClick={() => handleSheetSelect(1)}
+              >
+                FOLIO 04 — 06
+              </button>
+            </div>
+          )}
         </div>
 
-        <div className="mag-viewport js-inspiration-viewport">
-          <div className="mag-track js-inspiration-track scene-3d">
-            {visibleItems.map((item, idx) => (
+        <div className="mag-grid scene-3d">
+          {visibleItems.map((item, idx) => {
+            const globalIndex = INSPIRATION_ITEMS.findIndex((i) => i.id === item.id);
+            const folioNum = String(globalIndex >= 0 ? globalIndex + 1 : idx + 1).padStart(
+              2,
+              '0'
+            );
+
+            return (
               <article
                 key={item.id}
-                className={`mag-entry mag-entry--${item.editorialSlot} js-gallery-card layer-3d`}
+                className="mag-entry js-gallery-card layer-3d"
                 data-parallax-speed={idx % 2 === 0 ? 'slow' : 'fast'}
               >
                 <button
@@ -114,7 +189,7 @@ export function InspirationGallery() {
                   aria-label={`Inspect conceptual inspiration: ${item.title} (${item.category})`}
                 >
                   <div className="mag-entry__top-rule" aria-hidden="true">
-                    <span className="font-subtitle">FOLIO 0{idx + 1}</span>
+                    <span className="font-subtitle">FOLIO {folioNum}</span>
                     <span className="font-subtitle">{item.category}</span>
                   </div>
 
@@ -125,6 +200,7 @@ export function InspirationGallery() {
                       width={item.image.width}
                       height={item.image.height}
                       loading="lazy"
+                      decoding="async"
                       className="js-gallery-img"
                     />
                     <div className="mag-entry__scrim" />
@@ -132,7 +208,7 @@ export function InspirationGallery() {
                       CONCEPTUAL REFERENCE
                     </span>
                     <span className="mag-entry__expand" aria-hidden="true">
-                      <ArrowUpRight size={18} strokeWidth={1.5} />
+                      <ArrowUpRight size={17} strokeWidth={1.5} />
                     </span>
                   </div>
 
@@ -143,8 +219,8 @@ export function InspirationGallery() {
                   </div>
                 </button>
               </article>
-            ))}
-          </div>
+            );
+          })}
         </div>
       </div>
 

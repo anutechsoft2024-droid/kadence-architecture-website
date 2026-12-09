@@ -11,64 +11,72 @@
 
 .inspiration__header {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: clamp(1.5rem, 3.5vw, 3.5rem);
-  align-items: end;
-  margin-bottom: clamp(1.1rem, 2.2vh, 1.75rem);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  align-items: center;
+  margin-bottom: clamp(1rem, 2vh, 1.45rem);
 }
 
 .inspiration__heading {
-  font-size: clamp(1.85rem, 3.4vw, 3.1rem);
-  margin-top: 0.65rem;
+  font-size: clamp(1.75rem, 3.1vw, 2.85rem);
+  margin-top: 0.5rem;
 }
 
 .inspiration__disclaimer {
   border-left: 2px solid var(--color-charcoal);
   padding-left: 1.25rem;
-  max-width: 490px;
+  max-width: 480px;
   justify-self: end;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.3rem;
 }
 
 .inspiration__lead {
-  font-size: 0.92rem;
-  line-height: 1.5;
+  font-size: clamp(0.84rem, 0.98vw, 0.92rem);
+  line-height: 1.48;
   color: var(--text-primary);
   font-weight: 500;
 }
 
 .inspiration__note {
-  font-size: 0.8rem;
-  line-height: 1.45;
+  font-size: clamp(0.75rem, 0.85vw, 0.8rem);
+  line-height: 1.42;
   color: var(--color-medium-grey);
+}
+
+.inspiration__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: clamp(1rem, 2vh, 1.5rem);
+  border-bottom: 1px solid var(--border-hairline);
 }
 
 .inspiration__filters {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
-  padding-bottom: 1.15rem;
-  margin-bottom: clamp(1.35rem, 2.5vh, 2rem);
-  border-bottom: 1px solid var(--border-hairline);
+  gap: 0.45rem;
 }
 
 .inspiration__filter-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 36px;
-  padding-inline: 1rem;
+  height: 32px;
+  padding-inline: 0.85rem;
   background: var(--color-surface-soft);
   border: 1px solid var(--border-hairline);
-  font-size: 0.6875rem;
-  letter-spacing: 0.16em;
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
   color: var(--color-charcoal);
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  flex-shrink: 0;
+  transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease;
 }
 
 .inspiration__filter-btn:hover {
@@ -77,42 +85,62 @@
 }
 
 .inspiration__filter-btn.is-active {
+  background-color: var(--color-charcoal-deep);
+  border-color: var(--color-charcoal-deep);
+  color: var(--color-white);
+}
+
+.inspiration__sheet-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.inspiration__sheet-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding-inline: 0.72rem;
+  background: var(--color-surface-soft);
+  border: 1px solid var(--border-hairline);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  color: var(--color-medium-grey);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease;
+}
+
+.inspiration__sheet-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--color-charcoal);
+}
+
+.inspiration__sheet-btn.is-active {
   background-color: var(--color-charcoal);
   border-color: var(--color-charcoal);
   color: var(--color-white);
 }
 
-.mag-viewport {
+.mag-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  align-items: stretch;
   width: 100%;
-  overflow: hidden;
-}
-
-.mag-track {
-  display: flex;
-  align-items: flex-start;
-  gap: clamp(1.5rem, 2.8vw, 2.5rem);
-  width: max-content;
-  will-change: transform;
 }
 
 .mag-entry {
-  flex: 0 0 auto;
-  width: clamp(320px, 34vw, 460px);
-  will-change: transform;
-}
-
-.mag-entry--large-portrait,
-.mag-entry--portrait {
-  width: clamp(270px, 25vw, 340px);
-}
-
-.mag-entry--wide-landscape,
-.mag-entry--wide-feature {
-  width: clamp(360px, 42vw, 560px);
+  min-width: 0;
+  width: 100%;
+  display: flex;
 }
 
 .mag-entry__trigger {
   width: 100%;
+  height: 100%;
   text-align: left;
   background: transparent;
   border: none;
@@ -120,31 +148,25 @@
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
+  gap: 0.65rem;
 }
 
 .mag-entry__top-rule {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-bottom: 0.45rem;
+  padding-bottom: 0.4rem;
   border-bottom: 1px solid var(--border-hairline);
-  font-size: 0.68rem;
-  letter-spacing: 0.2em;
+  font-size: 0.64rem;
+  letter-spacing: 0.18em;
   color: var(--color-medium-grey);
 }
 
 .mag-entry__media {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
-  max-height: 36vh;
-}
-
-.mag-entry--large-portrait .mag-entry__media,
-.mag-entry--portrait .mag-entry__media {
-  aspect-ratio: 4 / 5;
-  max-height: 40vh;
+  aspect-ratio: 4 / 3;
+  max-height: clamp(185px, 27vh, 265px);
 }
 
 .mag-entry__media img {
@@ -162,7 +184,7 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, rgba(20, 20, 20, 0.04) 50%, rgba(20, 20, 20, 0.56) 100%);
-  opacity: 0.55;
+  opacity: 0.58;
   transition: opacity 0.4s ease;
 }
 
@@ -172,21 +194,21 @@
 
 .mag-entry__badge {
   position: absolute;
-  left: 0.85rem;
-  bottom: 0.85rem;
-  font-size: 0.6rem;
-  letter-spacing: 0.18em;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
   color: var(--color-white);
-  background-color: rgba(24, 24, 24, 0.78);
-  padding: 0.22rem 0.55rem;
+  background-color: rgba(24, 24, 24, 0.82);
+  padding: 0.22rem 0.52rem;
 }
 
 .mag-entry__expand {
   position: absolute;
-  right: 0.85rem;
-  top: 0.85rem;
-  width: 32px;
-  height: 32px;
+  right: 0.75rem;
+  top: 0.75rem;
+  width: 30px;
+  height: 30px;
   display: grid;
   place-items: center;
   background-color: rgba(255, 255, 255, 0.94);
@@ -203,28 +225,32 @@
 }
 
 .mag-entry__caption {
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
-  padding-bottom: 0.75rem;
+  gap: 0.28rem;
+  padding-bottom: 0.7rem;
   border-bottom: 1px solid var(--border-hairline);
 }
 
 .mag-entry__title {
-  font-size: clamp(1rem, 1.35vw, 1.25rem);
-  line-height: 1.15;
+  font-size: clamp(0.95rem, 1.2vw, 1.15rem);
+  line-height: 1.16;
   color: var(--text-primary);
 }
 
 .mag-entry__focus {
-  font-size: 0.85rem;
-  line-height: 1.5;
+  font-size: clamp(0.78rem, 0.86vw, 0.84rem);
+  line-height: 1.45;
   color: var(--color-charcoal);
 }
 
 .mag-entry__notes {
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
+  margin-top: auto;
+  padding-top: 0.25rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.13em;
+  line-height: 1.35;
   color: var(--color-medium-grey);
 }
 
@@ -357,6 +383,20 @@
   color: var(--color-charcoal-deep);
 }
 
+@media (max-width: 1180px) and (min-width: 1024px) {
+  .inspiration__heading {
+    font-size: clamp(1.65rem, 2.7vw, 2.35rem);
+  }
+
+  .mag-grid {
+    gap: 1.25rem;
+  }
+
+  .mag-entry__media {
+    max-height: 23vh;
+  }
+}
+
 @media (max-width: 1023px) {
   .inspiration__header {
     grid-template-columns: 1fr;
@@ -367,29 +407,17 @@
     justify-self: start;
   }
 
-  .mag-viewport {
-    overflow: visible;
+  .inspiration__controls {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
-  .mag-track {
-    display: grid;
+  .mag-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: 100%;
     gap: 2rem;
   }
 
-  .mag-entry,
-  .mag-entry--large-portrait,
-  .mag-entry--portrait,
-  .mag-entry--wide-landscape,
-  .mag-entry--wide-feature {
-    width: 100%;
-  }
-
-  .mag-entry__media,
-  .mag-entry--large-portrait .mag-entry__media,
-  .mag-entry--portrait .mag-entry__media {
-    aspect-ratio: 16 / 10;
+  .mag-entry__media {
     max-height: none;
   }
 
@@ -399,7 +427,20 @@
 }
 
 @media (max-width: 640px) {
-  .mag-track {
+  .inspiration__filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    padding-bottom: 0.35rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .inspiration__filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mag-grid {
     grid-template-columns: 1fr;
     gap: 2.25rem;
   }
