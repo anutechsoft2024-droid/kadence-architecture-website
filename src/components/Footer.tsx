@@ -177,17 +177,7 @@ export function Footer({ onNavigate }: FooterProps) {
             <ArrowUp size={15} strokeWidth={1.6} aria-hidden="true" />
           </button>
 
-          <p className="footer__credit">
-            Designed &amp; Developed by{' '}
-            <a
-              href={STUDIO_INFO.creditUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="footer__credit-link"
-            >
-              {STUDIO_INFO.creditName}
-            </a>
-          </p>
+         
         </div>
       </div>
     </footer>
